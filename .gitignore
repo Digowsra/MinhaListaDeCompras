@@ -1,0 +1,51 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+
+# Arquivos de compilação
+.gradle/
+build/
+**/build/
+
+# Configurações locais
+local.properties
+
+# Arquivos temporários
+*.log
+*.tmp
+*.iml
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Configurações locais do Android Studio
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/shelf/
+.idea/caches/
+.idea/libraries/
+
+# Arquivos de assinatura
+*.jks
+*.keystore
+
+# Arquivos de banco de dados exportados
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+```

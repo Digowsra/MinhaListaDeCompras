@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Minhas Listas"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#222222" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Organize suas próximas compras"
+            android:textSize="14sp"
+            android:textColor="#777777"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="24dp" />
+
+        <TextView
+            android:id="@+id/txtSemListas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nenhuma lista criada ainda."
+            android:textSize="16sp"
+            android:textColor="#777777"
+            android:gravity="center"
+            android:layout_marginTop="50dp" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:paddingBottom="70dp">
+
+            <LinearLayout
+                android:id="@+id/layoutListas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+        </ScrollView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Segure uma lista para excluir"
+            android:textSize="12sp"
+            android:textColor="#888888"
+            android:gravity="center"
+            android:paddingBottom="12dp" />
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnAdicionarLista"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="24dp"
+        android:text="+"
+        android:textSize="28sp"
+        android:contentDescription="Criar nova lista"
+        android:backgroundTint="#2563EB" />
+
+</FrameLayout>
