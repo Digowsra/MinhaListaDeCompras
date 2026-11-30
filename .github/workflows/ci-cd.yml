@@ -1,0 +1,63 @@
+name: Android CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  ci:
+    name: CI - Validação, Testes e Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java (JDK 17)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Dar permissão de execução ao Gradle Wrapper
+        run: chmod +x ./gradlew
+
+      - name: Executar testes unitários
+        run: ./gradlew testDebugUnitTest
+
+      - name: Gerar APK (Build de verificação)
+        run: ./gradlew assembleDebug
+
+      - name: Salvar APK como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+  cd:
+    name: CD - Publicação de Release (APK)
+    runs-on: ubuntu-latest
+    needs: ci
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    steps:
+      - name: Baixar APK gerado no CI
+        uses: actions/download-artifact@v4
+        with:
+          name: app-debug-apk
+
+      - name: Publicar nova versão no GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: "Versão v1.0.${{ github.run_number }}"
+          body: "APK gerado e publicado automaticamente pela pipeline de CI/CD no GitHub Actions."
+          files: app-debug.apk
