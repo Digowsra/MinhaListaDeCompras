@@ -60,3 +60,4 @@ navegação entre Activities, programação em Kotlin,
 utilização de banco de dados e operações de cadastro,
 consulta, edição e exclusão.
 ```
+Projeto com pipeline CI/CD configurada via GitHub Actions.
